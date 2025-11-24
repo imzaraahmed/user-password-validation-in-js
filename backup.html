@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Login Form</h1>
+    <label>User Name:</label>
+    <input type="text" id="username" placeholder="Enter your name"><br>
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter your password"><br>
+    <button onclick="login()">Submit</button>
+
+    <script>
+        function login() {
+           let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+           let validateCharacter = /[A-Za-z]/;
+            let validateSymbol = /[^A-Za-z0-9]/;
+            if(user === ""){
+           // alert("please enter user name");
+           }
+           if(pass === ""){
+           // alert("please provide password");
+           }
+           if(pass < 8){
+           // alert("password length must be 8 or more");
+           }
+
+           if(!validateCharacter.test(pass)){
+            
+            alert("password must have at least one character");
+           }
+           if(!validateSymbol.test(pass)){
+            alert("password contain at least one symbol");
+           }
+        }
+    </script>
+</body>
+
+</html>
