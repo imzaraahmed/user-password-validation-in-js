@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Login UI</title>
+
+    <style>
+       
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ece9e6, #ffffff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 360px;
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 30px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        label {
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            background: #f9f9f9;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #6a5acd;
+            box-shadow: 0 0 8px rgba(106, 90, 205, 0.25);
+            background: #fff;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6a5acd, #836fff);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(135deg, #5a4bcf, #7252e5);
+        }
+
+        .small-text {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+            color: #777;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .small-text:hover {
+            color: #6a5acd;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Login</h2>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password">
+
+        <button onclick="login()">Login</button>
+
+        <p class="small-text">Forgot password?</p>
+    </div>
+
+    <script>
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            let validateCharacter = /[A-Za-z]/;
+            let validateSymbol = /[^A-Za-z0-9]/;
+
+            if (user === "") return alert("Please enter user name");
+            if (pass === "") return alert("Please provide password");
+            if (pass.length < 8) return alert("Password must be at least 8 characters long");
+            if (!validateCharacter.test(pass)) return alert("Password must have at least one letter");
+            if (!validateSymbol.test(pass)) return alert("Password must contain at least one symbol");
+
+            alert("Login Successful!");
+        }
+    </script>
+
+</body>
+</html>
